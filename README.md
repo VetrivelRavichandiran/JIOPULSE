@@ -6,15 +6,41 @@
 
 **Measure. Diagnose. Understand. Improve.**
 
-A unified network intelligence platform that transforms browser-based connectivity measurements into actionable insights through personal analytics, intelligent rule-based diagnostics, and community-driven network intelligence.
+A full-stack network intelligence platform that transforms connectivity measurements into actionable insights through real-time browser-based testing, personal performance analytics, diagnostic intelligence, and community-driven network reporting.
 
-[![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
-[![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
-[![Vite](https://img.shields.io/badge/Vite-Build_Tool-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev/)
-[![API](https://img.shields.io/badge/API-REST%20%7C%20JSON-64748B?style=for-the-badge)](#-api-overview)
+<p align="center">
+  <a href="https://jiopulse.vercel.app/">
+    <img src="https://img.shields.io/badge/🌐_LIVE_DEMO-Explore_JioPulse-00C853?style=for-the-badge" alt="Live Demo"/>
+  </a>
+  <a href="https://jiopulse-api.onrender.com/health">
+    <img src="https://img.shields.io/badge/API-Backend_Health-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="Backend Health"/>
+  </a>
+</p>
 
-[Overview](#-overview) • [Architecture](#-system-architecture) • [Features](#-core-capabilities) • [Installation](#-getting-started) • [API](#-api-overview)
+<p align="center">
+  <a href="https://react.dev/">
+    <img src="https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React"/>
+  </a>
+  <a href="https://fastapi.tiangolo.com/">
+    <img src="https://img.shields.io/badge/FastAPI-Backend-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI"/>
+  </a>
+  <a href="https://www.python.org/">
+    <img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python"/>
+  </a>
+  <a href="https://vite.dev/">
+    <img src="https://img.shields.io/badge/Vite-Build_Tool-646CFF?style=flat-square&logo=vite&logoColor=white" alt="Vite"/>
+  </a>
+  <img src="https://img.shields.io/badge/Deployment-Vercel%20%7C%20Render-000000?style=flat-square&logo=vercel&logoColor=white" alt="Deployment"/>
+  <img src="https://img.shields.io/badge/API-REST%20%7C%20JSON-64748B?style=flat-square" alt="REST API"/>
+</p>
+
+<p align="center">
+  <b>🌐 Live Application:</b>
+  <a href="https://jiopulse.vercel.app/">jiopulse.vercel.app</a>
+  &nbsp; • &nbsp;
+  <b>⚙️ Backend:</b>
+  <a href="https://jiopulse-api.onrender.com/health">Render API Health</a>
+</p>
 
 </div>
 
@@ -24,7 +50,7 @@ A unified network intelligence platform that transforms browser-based connectivi
 
 **JioPulse is a Network Experience Intelligence Platform designed to make connectivity measurable, understandable, and easier to investigate.**
 
-Traditional network measurements often present users with isolated numbers. JioPulse takes a broader approach by connecting network testing, historical performance analysis, diagnostic interpretation, and community-reported connectivity experiences into a unified application.
+Traditional network measurements often present users with isolated numbers. JioPulse takes a broader approach by connecting network testing, historical performance analysis, diagnostic interpretation, and community-reported connectivity experiences into a unified full-stack application.
 
 Instead of simply displaying speed-test results, JioPulse helps users explore their network experience through multiple layers of information.
 
@@ -40,7 +66,67 @@ Instead of simply displaying speed-test results, JioPulse helps users explore th
 | 🎫 Case Management | Private Support Cases | Track in-app connectivity cases |
 | 🛡️ Administration | Moderation Dashboard | Manage reports and case statuses |
 
-> **Engineering philosophy:** Turn raw connectivity measurements into understandable network-experience insights, without overstating what the underlying measurements can prove.
+> **Engineering philosophy:** Transform raw connectivity measurements into understandable network-experience insights without overstating what the underlying measurements can prove.
+
+---
+
+## 🚀 Live Deployment
+
+<blockquote>
+**JioPulse is deployed and accessible through a live web application.**
+
+Explore the frontend and backend endpoints below.
+</blockquote>
+
+<div align="center">
+
+| Component | Deployment Platform | Live Endpoint |
+|---|---|---|
+| 🌐 Frontend | Vercel | [Open JioPulse](https://jiopulse.vercel.app/) |
+| ⚙️ Backend | Render | [Backend Health](https://jiopulse-api.onrender.com/health) |
+| 🔌 API | FastAPI | REST / JSON services |
+
+</div>
+
+### Deployment architecture
+
+```mermaid
+flowchart TB
+    USER(["👤 User / Browser"])
+
+    subgraph CLOUD["CLOUD DEPLOYMENT"]
+        subgraph VERCEL["Vercel — Frontend"]
+            REACT["React 19 + Vite"]
+            UI["JioPulse Web Application"]
+        end
+
+        subgraph RENDER["Render — Backend"]
+            FASTAPI["FastAPI Application"]
+            API["REST API Services"]
+            SERVICES["Diagnosis & Application Services"]
+        end
+    end
+
+    DB[("SQLAlchemy Database")]
+
+    USER --> REACT
+    REACT --> UI
+    UI -->|HTTPS API Requests| FASTAPI
+    FASTAPI --> API
+    API --> SERVICES
+    API --> DB
+```
+
+### Explore the live application
+
+- **Live frontend:** https://jiopulse.vercel.app/
+- **Backend health endpoint:** https://jiopulse-api.onrender.com/health
+
+The application provides access to network testing, connectivity analytics, community reporting, and diagnostic insights.
+
+*Deployment availability and runtime behaviour depend on the hosting providers and their current service configuration. A live deployment does not by itself constitute production security or load certification.*
+
+---
 
 ## ✨ Why JioPulse?
 
@@ -53,6 +139,9 @@ JioPulse brings several traditionally separate capabilities into one connected a
 - **Persistent reporting:** Stores diagnostic report snapshots associated with individual network tests.
 - **Account-scoped case management:** Supports private in-app connectivity cases.
 - **Administrative oversight:** Provides moderation and case-management functionality.
+- **Live cloud deployment:** Makes the application accessible through a Vercel-hosted frontend and Render-hosted backend.
+
+---
 
 ## 🏗️ System Architecture
 
@@ -143,6 +232,25 @@ sequenceDiagram
 
     Backend-->>Frontend: Saved report details
 ```
+
+### Technology Stack
+
+| Layer | Technology | Responsibility |
+|---|---|---|
+| Frontend | React 19 | Interactive user interface |
+| Routing | TanStack Router | Client-side navigation |
+| Build System | Vite | Development and production builds |
+| Backend | FastAPI | REST API and application services |
+| Language | Python 3.10+ | Backend implementation |
+| ORM | SQLAlchemy | Database abstraction and persistence |
+| Local Database | SQLite | Local development storage |
+| Authentication | JWT / PyJWT | Token-based authentication |
+| Password Security | bcrypt | Password hashing |
+| Communication | REST / JSON | Frontend-backend integration |
+| Frontend Hosting | Vercel | Live frontend deployment |
+| Backend Hosting | Render | Live API deployment |
+
+---
 
 ## 🚀 Core Capabilities
 
@@ -243,24 +351,6 @@ Administrative functionality provides oversight of community and application-lev
 
 ---
 
-## 🧰 Technology Stack
-
-JioPulse combines a modern JavaScript frontend with a Python backend and relational persistence.
-
-| Layer | Technology | Responsibility |
-|---|---|---|
-| Frontend | React 19 | Interactive user interface |
-| Routing | TanStack Router | Client-side navigation |
-| Build System | Vite | Development and production builds |
-| Backend | FastAPI | REST API and application services |
-| Language | Python 3.10+ | Backend implementation |
-| ORM | SQLAlchemy | Database abstraction and persistence |
-| Local Database | SQLite | Local development storage |
-| Authentication | JWT / PyJWT | Token-based authentication |
-| Password Security | bcrypt | Password hashing |
-| Communication | REST / JSON | Frontend-backend integration |
-| Deployment Example | Nginx | Reverse proxy and static hosting |
-
 ## 📁 Project Structure
 
 ```text
@@ -303,13 +393,13 @@ JIOPULSE_UNIFIED/
 └── README.md
 ```
 
+---
+
 ## ⚙️ Getting Started
 
 Follow these steps to run JioPulse locally.
 
 ### Prerequisites
-
-Ensure the following tools are installed:
 
 - Python 3.10 or higher.
 - Node.js 20 or higher (Node.js 22 recommended).
@@ -518,6 +608,24 @@ flowchart TD
 
 ## 🚢 Configuration & Deployment
 
+### Cloud Deployment Architecture
+
+JioPulse uses a split frontend/backend deployment model.
+
+| Component | Platform | Responsibility |
+|---|---|---|
+| Frontend | Vercel | React application hosting |
+| Backend | Render | FastAPI application hosting |
+| API Communication | HTTPS / REST | Frontend-to-backend requests |
+
+**Live application:**
+
+https://jiopulse.vercel.app/
+
+**Backend health endpoint:**
+
+https://jiopulse-api.onrender.com/health
+
 ### Local and Remote Hosting
 
 For a same-origin production deployment, use an HTTPS reverse proxy that:
@@ -533,7 +641,7 @@ An example Nginx configuration is provided:
 deploy/nginx.conf.example
 ```
 
-For a separately hosted backend:
+For a separately hosted API:
 
 - Configure `VITE_API_URL` to the public HTTPS `/api/v1` base before building.
 - Set `BACKEND_CORS_ORIGINS` to the exact frontend origin.
@@ -544,7 +652,7 @@ Same-origin API requests do not require CORS. Wildcard CORS origins are rejected
 
 ### Production Configuration
 
-Before deployment:
+Before operating a production environment:
 
 - Set `APP_ENV=production`.
 - Generate a unique random `SECRET_KEY` of at least 32 characters.
@@ -563,15 +671,15 @@ backend/env.example
 
 **Security warning:** Never put secrets in `VITE_*` variables. Vite embeds build-time variables in public frontend assets.
 
-### ⚠️ Release Readiness
+### ⚠️ Release Readiness & Operational Validation
 
-**Current repository status: OPEN / HOLD**
+**Repository release acceptance: OPEN / HOLD**
 
-JioPulse is not yet documented as production-approved.
+JioPulse has a live cloud deployment. However, the repository's Step 6 release acceptance record remains open.
 
-The Step 6 release acceptance record remains open. Before production promotion, an authorized release owner must document evidence for:
+Live accessibility and production approval are different milestones. Before declaring the application fully production-approved, an authorized release owner must document evidence for:
 
-- Deployed HTTPS staging environment.
+- Deployed HTTPS staging and production verification.
 - Manual keyboard and screen-reader review.
 - Real Wi-Fi and mobile-browser measurement tests.
 - Shared-traffic, byte-limit, and failure drills.
@@ -588,7 +696,7 @@ docs/STEP4_ACCEPTANCE.md
 docs/STAGE5_OPERATIONS.md
 ```
 
-The supplied Nginx configuration is an example, not a deployed service. No live deployment or Docker runtime/build is claimed.
+The supplied Nginx configuration is an additional deployment example, not the architecture used by the current Vercel/Render deployment.
 
 ### Database & Release Cautions
 
@@ -604,7 +712,7 @@ The supplied Nginx configuration is an example, not a deployed service. No live 
 
 ### Example Host Preparation
 
-The included Nginx configuration is a deployment example, not a turnkey production deployment.
+The included Nginx configuration is an alternative deployment example, not a turnkey production deployment.
 
 1. Provision a Linux host with Python, Node.js, Nginx, persistent storage, DNS, and ports 80/443.
 2. Configure a valid TLS certificate and renewal process.
@@ -700,7 +808,7 @@ Personal histories, diagnostic snapshots, and support cases are associated with 
 
 **05 — Evidence-driven deployment**
 
-Passing local tests does not automatically establish production readiness. Deployment requires documented staging, security, database, and operational validation.
+Live deployment, passing local tests, and production certification are separate milestones. Deployment requires documented security, database, and operational validation.
 
 ---
 
@@ -722,7 +830,13 @@ Its broader engineering direction is to make network experiences easier to obser
 
 **Measure. Diagnose. Understand. Improve.**
 
-Built with ❤️ using React, FastAPI, and Python.
+<p>
+  <a href="https://jiopulse.vercel.app/">
+    <img src="https://img.shields.io/badge/EXPLORE_LIVE_APPLICATION-00C853?style=for-the-badge" alt="Explore JioPulse"/>
+  </a>
+</p>
+
+<sub>Built with ❤️ using React, FastAPI, and Python.</sub>
 
 <sub>Network Experience Intelligence Platform · Full-Stack Engineering Project</sub>
 
