@@ -1,637 +1,729 @@
-::: {align="center"}
-# JioPulse
+ <div align="center">
 
-### Network Experience Intelligence Platform
+# ⚡ JioPulse
+
+### NETWORK EXPERIENCE INTELLIGENCE PLATFORM
 
 **Measure. Diagnose. Understand. Improve.**
 
-A unified web platform for browser-to-server network testing, personal
-performance analytics, rule-based diagnostics, and moderated community
-network reports.
+A unified network intelligence platform that transforms browser-based connectivity measurements into actionable insights through personal analytics, intelligent rule-based diagnostics, and community-driven network intelligence.
 
-[![React](https://img.shields.io/badge/Frontend-React_19-149eca?logo=react&logoColor=white)](https://react.dev/)
-[![FastAPI](https://img.shields.io/badge/Backend-FastAPI-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
-[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![Vite](https://img.shields.io/badge/Build-Vite-646CFF?logo=vite&logoColor=white)](https://vite.dev/)
-[![API](https://img.shields.io/badge/API-REST%20%2F%20JSON-64748b)](#api-overview)
-:::
+[![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![Vite](https://img.shields.io/badge/Vite-Build_Tool-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev/)
+[![API](https://img.shields.io/badge/API-REST%20%7C%20JSON-64748B?style=for-the-badge)](#-api-overview)
 
-------------------------------------------------------------------------
+[Overview](#-overview) • [Architecture](#-system-architecture) • [Features](#-core-capabilities) • [Installation](#-getting-started) • [API](#-api-overview)
 
-> **What JioPulse does:** It brings individual network measurements,
-> understandable diagnostic guidance, historical trends, and
-> community-submitted connectivity reports into one interface. It is
-> designed to help users explore their network experience---not to
-> certify ISP performance or represent an official telecom-operator
-> support channel.
+</div>
 
-## At a glance
+---
 
-  -----------------------------------------------------------------------
-  Capability                          What it provides
-  ----------------------------------- -----------------------------------
-  Network testing                     Browser-based ping, download, and
-                                      upload probes against the
-                                      configured API server
+## 🌐 Overview
 
-  Personal analytics                  Private real-test history,
-                                      summaries, trends, and
-                                      ISP/server-label comparisons
+**JioPulse is a Network Experience Intelligence Platform designed to make connectivity measurable, understandable, and easier to investigate.**
 
-  Diagnostics                         Rule-based interpretation of saved
-                                      test measurements
+Traditional network measurements often present users with isolated numbers. JioPulse takes a broader approach by connecting network testing, historical performance analysis, diagnostic interpretation, and community-reported connectivity experiences into a unified application.
 
-  Community intelligence              Moderated reports with coarse
-                                      location context and map
-                                      visualisation
+Instead of simply displaying speed-test results, JioPulse helps users explore their network experience through multiple layers of information.
 
-  Report snapshots                    Saved diagnostic report snapshots
-                                      linked to a user's network test
+### The JioPulse intelligence workflow
 
-  Private support cases               In-app case tracking for the
-                                      signed-in user; not a Jio operator
-                                      ticket
+| Layer | Capability | Purpose |
+|---|---|---|
+| 📡 Measurement | Network Testing | Measure browser-to-server connectivity |
+| 📊 Intelligence | Personal Analytics | Understand historical performance |
+| 🔍 Diagnosis | Rule-Based Analysis | Interpret network measurements |
+| 🌍 Community | Network Reports | Explore moderated connectivity reports |
+| 📄 Documentation | Report Snapshots | Preserve diagnostic findings |
+| 🎫 Case Management | Private Support Cases | Track in-app connectivity cases |
+| 🛡️ Administration | Moderation Dashboard | Manage reports and case statuses |
 
-  Administration                      Moderation queues and case-status
-                                      management for administrators
-  -----------------------------------------------------------------------
+> **Engineering philosophy:** Turn raw connectivity measurements into understandable network-experience insights, without overstating what the underlying measurements can prove.
 
-## Product architecture
+## ✨ Why JioPulse?
 
-JioPulse uses a React single-page application (SPA) that communicates
-with a FastAPI REST backend. The frontend uses same-origin `/api`
-requests in the standard local setup; Vite proxies those requests to the
-backend during development.
+JioPulse brings several traditionally separate capabilities into one connected application.
 
-``` mermaid
+- **Beyond speed testing:** Combines ping, download, and upload probes with historical analytics.
+- **Measurement-driven insights:** Converts saved measurements into understandable, rule-based diagnostic results.
+- **Personal performance intelligence:** Maintains private user-associated network history and trends.
+- **Community-powered visibility:** Provides a moderated view of connectivity reports with coarse location context.
+- **Persistent reporting:** Stores diagnostic report snapshots associated with individual network tests.
+- **Account-scoped case management:** Supports private in-app connectivity cases.
+- **Administrative oversight:** Provides moderation and case-management functionality.
+
+## 🏗️ System Architecture
+
+JioPulse follows a modular full-stack architecture built around a React single-page application and a FastAPI backend.
+
+The frontend communicates with backend services through REST/JSON endpoints. SQLAlchemy handles persistence, while dedicated backend services manage authentication, diagnosis, and community operations.
+
+### High-level architecture
+
+```mermaid
 flowchart TB
-    U["User / Browser"]
-    subgraph FE["Frontend · React 19 + Vite"]
-        UI["SPA · TanStack Router"]
-        TEST["Network test interface"]
-        ANALYTICS["History & analytics"]
-        COMMUNITY["Community map & reports"]
-        REPORTS["Diagnostic report views"]
-        UI --> TEST
-        UI --> ANALYTICS
-        UI --> COMMUNITY
-        UI --> REPORTS
+    USER(["👤 User / Browser"])
+
+    subgraph FRONTEND["FRONTEND — React 19 + Vite"]
+        APP["React SPA"]
+        ROUTER["TanStack Router"]
+
+        TEST["📡 Network Testing"]
+        ANALYTICS["📊 Personal Analytics"]
+        COMMUNITY["🌍 Community Intelligence"]
+        REPORTS["📄 Diagnostic Reports"]
+
+        APP --> ROUTER
+        ROUTER --> TEST
+        ROUTER --> ANALYTICS
+        ROUTER --> COMMUNITY
+        ROUTER --> REPORTS
     end
-    subgraph BE["Backend · FastAPI"]
+
+    subgraph BACKEND["BACKEND — FastAPI"]
         API["REST API · /api/v1"]
-        NET["Probe endpoints · /api/net"]
-        AUTH["JWT authentication"]
-        SVC["Diagnosis & quality services"]
-        ADMIN["Admin moderation services"]
+        PROBES["Network Probes · /api/net"]
+        AUTH["JWT Authentication"]
+        DIAG["Diagnosis & Quality Services"]
+        ADMIN["Administration & Moderation"]
     end
-    DB[("SQLAlchemy database<br/>SQLite for local development")]
-    U --> UI
-    TEST -->|Ping / download / upload| NET
+
+    DB[("SQLAlchemy Database<br/>SQLite · Local Development")]
+
+    USER --> APP
+
+    TEST --> PROBES
     ANALYTICS --> API
     COMMUNITY --> API
     REPORTS --> API
+
     API --> AUTH
-    API --> SVC
+    API --> DIAG
     API --> ADMIN
+
     API --> DB
-    NET --> DB
+    PROBES --> DB
 ```
 
-### Request and diagnostic lifecycle
+### Network measurement and diagnostic lifecycle
 
-``` mermaid
+```mermaid
 sequenceDiagram
     autonumber
     actor User
-    participant Web as React SPA
-    participant API as FastAPI
-    participant DB as Database
-    participant Engine as Diagnosis service
+    participant Frontend as React Application
+    participant Backend as FastAPI
+    participant Database as SQL Database
+    participant Engine as Diagnosis Service
 
-    User->>Web: Start a network test
-    Web->>API: GET /api/net/ping, download; POST /api/net/upload
-    API-->>Web: Probe responses
-    Web->>API: Save test through /api/v1/network-tests
-    API->>DB: Store user-associated measurement
-    User->>Web: Request diagnosis
-    Web->>API: POST /api/v1/diagnosis
-    API->>Engine: Evaluate measurement using rules
-    Engine-->>API: Diagnostic result
-    API-->>Web: Diagnosis response
-    User->>Web: Generate report snapshot
-    Web->>API: POST /api/v1/reports/generate
-    API->>DB: Save snapshot linked to test
-    API-->>Web: Saved report details
+    User->>Frontend: Initiate network test
+
+    Frontend->>Backend: Ping / Download / Upload probes
+    Backend-->>Frontend: Probe measurements
+
+    Frontend->>Backend: Save valid network test
+    Backend->>Database: Persist user-associated measurement
+    Database-->>Backend: Confirmation
+
+    User->>Frontend: Request diagnosis
+    Frontend->>Backend: POST /api/v1/diagnosis
+
+    Backend->>Engine: Evaluate measurements
+    Engine-->>Backend: Rule-based diagnostic result
+
+    Backend-->>Frontend: Diagnosis response
+
+    User->>Frontend: Generate diagnostic report
+    Frontend->>Backend: POST /api/v1/reports/generate
+
+    Backend->>Database: Save report snapshot
+    Database-->>Backend: Snapshot confirmation
+
+    Backend-->>Frontend: Saved report details
 ```
 
-### Technology stack
+## 🚀 Core Capabilities
 
-  -----------------------------------------------------------------------
-  Layer                   Technology              Responsibility
-  ----------------------- ----------------------- -----------------------
-  Frontend                React 19                Interactive single-page
-                                                  application
+### 01 — 📡 Browser-Based Network Testing
 
-  Routing                 TanStack Router         Client-side page and
-                                                  route management
+Measure the connectivity experience between a user's browser and the configured JioPulse API server.
 
-  Frontend tooling        Vite                    Development server,
-                                                  proxy, and production
-                                                  build
+**Supported measurements:**
 
-  Backend                 FastAPI                 REST API and
-                                                  application services
+- Ping endpoint for request/response timing.
+- Download endpoint for browser-observed download throughput.
+- Upload endpoint for browser-observed upload throughput.
+- Validation to prevent failed measurements from being saved as valid results.
 
-  ORM                     SQLAlchemy              Database models and
-                                                  persistence
+**Measurement integrity**
 
-  Local database          SQLite                  Lightweight local
-                                                  development database
+JioPulse measures the browser-to-configured-server path. It does not independently certify the user's complete ISP line speed.
 
-  Authentication          JWT, PyJWT, bcrypt      Token-based
-                                                  authentication and
-                                                  password hashing
+Results can be influenced by server location, network routing, browser conditions, server capacity, and other factors.
 
-  API style               REST / JSON             Frontend-to-backend
-                                                  communication
-  -----------------------------------------------------------------------
+### 02 — 📊 Personal Network Analytics
 
-## Core capabilities
+Transform individual network measurements into a historical performance view.
 
-### 1. Browser-based network probes
+**Features:**
+- Paginated private network-test history.
+- Latest measurement retrieval.
+- Per-user performance summaries.
+- Historical performance trends.
+- Comparisons grouped by ISP/server labels.
+- Separation of demo records from genuine measured analytics.
 
--   Ping endpoint for request/response timing.
--   Download endpoint for browser-observed download throughput.
--   Upload endpoint for browser-observed upload throughput.
--   Failed measurements are not saved as valid results.
+### 03 — 🔍 Rule-Based Network Diagnosis
 
-**Measurement boundary:** the probes measure the path between the
-browser and the configured API server. They do not directly measure the
-user's complete ISP line speed. A server on the same computer or LAN can
-produce results far above the internet connection's throughput.
+JioPulse evaluates available network measurements using a dedicated diagnostic service.
 
-### 2. Personal analytics
+The system interprets saved measurements and generates diagnostic results intended to help users understand potential network-performance issues.
 
--   Paginated, private real-test history.
--   Latest test retrieval.
--   Per-user summaries and trends.
--   Comparisons grouped by ISP/server labels---not by geographic area.
--   Demo-seeded records are labelled and excluded from measured
-    analytics.
+**Key characteristics:**
+- Measurement-driven evaluation.
+- Rule-based diagnostic interpretation.
+- Structured diagnostic responses.
+- Integration with saved network tests.
 
-### 3. Rule-based diagnosis
+> Diagnosis is rule-based, not an AI assessment or an operator-side network diagnosis.
 
-JioPulse evaluates available measurements using its diagnosis service
-and returns a diagnostic result. The diagnosis is **rules-based**, not
-an AI assessment, operator-side network diagnosis, or medical-style
-expert determination.
+### 04 — 🌍 Community Network Intelligence
 
-### 4. Community reports
+A moderated reporting system that provides visibility into connectivity experiences shared by users.
 
--   Users can submit reports for moderation.
--   Public community feeds expose approved/resolved reports.
--   Admin users can review and update moderation decisions.
--   Public report locations use coarse coordinates.
--   Map clusters require at least three visible reports in a coarse
-    cell.
+**Capabilities:**
+- Community report submission.
+- Administrative moderation workflow.
+- Approved/resolved public report feeds.
+- Coarse location-based report visualisation.
+- Map clustering with a minimum of three visible reports per coarse cell.
 
-**Privacy note:** coarse coordinates and cluster suppression reduce
-location precision, but do not guarantee anonymity. Public descriptions
-and individual report points may still reveal context.
+**Privacy-conscious design**
 
-### 5. Report snapshots
+Community reports use coarse coordinates and cluster suppression to reduce location precision. These measures do not guarantee anonymity, and individual reports or descriptions may still reveal contextual information.
 
--   A real-test diagnostic report can be saved as a server-side
-    snapshot.
--   Saved snapshots can be listed and retrieved by the owning user.
--   Re-downloaded snapshots represent stored facts from the saved
-    report.
--   PDFs without a diagnosis and demo PDFs remain local-only.
--   Optional community context can be added to a PDF; it is not added to
-    the saved report snapshot.
+### 05 — 📄 Persistent Diagnostic Reports
 
-### 6. Private in-app support cases
+Convert diagnostic findings into persistent, retrievable report snapshots.
 
-JioCare-style cases are stored in this application's backend and are
-visible to the associated account. They are **not submitted to Jio**, do
-not create an operator ticket, and are not assigned a Jio operator
-reference. Earlier browser-only notes are not imported automatically.
+**Capabilities:**
+- Generate a report from a real network test.
+- Save report snapshots on the backend.
+- Retrieve previously generated snapshots.
+- Enforce account ownership for saved reports.
+- Preserve stored diagnostic facts when retrieving snapshots.
 
-------------------------------------------------------------------------
+Optional community context can be included in PDF exports, but is not added to the saved diagnostic snapshot.
 
-## Get started locally
+PDFs generated without a diagnosis and demo PDFs remain local-only.
 
-### Prerequisites
+### 06 — 🎫 Private In-App Support Management
 
--   Python 3.10+
--   Node.js 20+ (Node.js 22 recommended for the included Vite toolchain)
--   npm
+JioPulse includes an application-level support-case management workflow.
 
-### 1. Start the backend
+**Features:**
+- Create private connectivity cases.
+- Retrieve account-associated cases.
+- Track case statuses.
+- Administrative case review and status management.
 
-``` bash
-cd backend
-pip install -r requirements.txt
+**Important distinction:** These are internal JioPulse application records. They are not submitted to Jio, do not create official telecom-operator tickets, and are not assigned Jio support reference numbers.
 
-# Optional: create local demo accounts/data.
-# Never run this on a public or production database.
-python scripts/seed_demo.py
+### 07 — 🛡️ Administrative Management
 
-python -m uvicorn app.main:app --host 0.0.0.0 --port 8000
-```
+Administrative functionality provides oversight of community and application-level support workflows.
 
-Backend: - API base: `http://localhost:8000` - Interactive API
-documentation: `http://localhost:8000/docs`
+- Community report moderation.
+- Report approval and resolution.
+- Case review.
+- Case-status updates.
+- Administrative statistics.
 
-### 2. Start the frontend
+---
 
-Open a second terminal:
+## 🧰 Technology Stack
 
-``` bash
-cd frontend
-npm ci
-npm run dev -- --host 0.0.0.0
-```
+JioPulse combines a modern JavaScript frontend with a Python backend and relational persistence.
 
-Frontend: `http://localhost:5173`
+| Layer | Technology | Responsibility |
+|---|---|---|
+| Frontend | React 19 | Interactive user interface |
+| Routing | TanStack Router | Client-side navigation |
+| Build System | Vite | Development and production builds |
+| Backend | FastAPI | REST API and application services |
+| Language | Python 3.10+ | Backend implementation |
+| ORM | SQLAlchemy | Database abstraction and persistence |
+| Local Database | SQLite | Local development storage |
+| Authentication | JWT / PyJWT | Token-based authentication |
+| Password Security | bcrypt | Password hashing |
+| Communication | REST / JSON | Frontend-backend integration |
+| Deployment Example | Nginx | Reverse proxy and static hosting |
 
-The Vite development server proxies `/api` requests to `127.0.0.1:8000`.
+## 📁 Project Structure
 
-**Testing from another device on the same LAN:** open
-`http://<server-LAN-IP>:5173`. Both the frontend and backend processes
-must be running on the server machine. The browser calls same-origin
-`/api/v1` and `/api/net`; do not set `VITE_API_URL` to `localhost` for
-remote visitors.
-
-If the backend runs on a different machine, set this before starting
-Vite:
-
-``` bash
-API_PROXY_TARGET=http://<backend-address>:8000
-```
-
-`npm run preview` also proxies `/api` for local evaluation, but it is
-not a production web server.
-
-### 3. Build the frontend
-
-``` bash
-cd frontend
-npm run build
-npm run preview
-```
-
-The production build is generated in `frontend/dist/`.
-
-## Application structure
-
-``` text
+```text
 JIOPULSE_UNIFIED/
+│
 ├── backend/
 │   ├── app/
-│   │   ├── api/             # REST API endpoints
-│   │   ├── core/            # Security, configuration, dependencies
-│   │   ├── database/        # SQLAlchemy models and connection
-│   │   ├── services/        # Diagnosis engine and quality scoring
-│   │   └── main.py          # FastAPI application entry point
+│   │   ├── api/                 # REST API endpoints
+│   │   ├── core/                # Security and configuration
+│   │   ├── database/            # SQLAlchemy models and connection
+│   │   ├── services/            # Diagnosis and quality services
+│   │   └── main.py              # FastAPI application entry point
+│   │
 │   ├── scripts/
-│   │   └── seed_demo.py     # Optional local demo data seeder
+│   │   └── seed_demo.py         # Local demo data seeder
+│   │
 │   └── requirements.txt
+│
 ├── frontend/
 │   ├── src/
-│   │   ├── api/             # REST client modules
-│   │   ├── components/      # Reusable UI components
-│   │   ├── lib/             # Utilities, hooks, and data helpers
-│   │   ├── routes/          # TanStack Router route definitions
-│   │   └── main.jsx         # Frontend entry point
+│   │   ├── api/                 # Backend API clients
+│   │   ├── components/          # Reusable UI components
+│   │   ├── lib/                 # Utilities, hooks and helpers
+│   │   ├── routes/              # TanStack Router definitions
+│   │   └── main.jsx             # Frontend entry point
+│   │
 │   ├── index.html
 │   ├── vite.config.js
 │   └── package.json
+│
 ├── docs/
 │   ├── STEP4_ACCEPTANCE.md
 │   ├── STEP6_RELEASE_ACCEPTANCE.md
 │   ├── DEPLOYMENT_BLOCKERS.md
 │   └── STAGE5_OPERATIONS.md
+│
 ├── deploy/
 │   └── nginx.conf.example
+│
 └── README.md
 ```
 
-## API overview
+## ⚙️ Getting Started
 
-Base application API: `/api/v1`\
-Network probe API: `/api/net`
+Follow these steps to run JioPulse locally.
 
-  -------------------------------------------------------------------------------------
-  Method                  Endpoint                              Purpose
-  ----------------------- ------------------------------------- -----------------------
-  `POST`                  `/api/v1/auth/register`               Register an account
+### Prerequisites
 
-  `POST`                  `/api/v1/auth/login`                  Authenticate and return
-                                                                a JWT
+Ensure the following tools are installed:
 
-  `GET`                   `/api/v1/auth/me`                     Retrieve the current
-                                                                user profile
+- Python 3.10 or higher.
+- Node.js 20 or higher (Node.js 22 recommended).
+- npm.
+- Git.
 
-  `GET`                   `/api/v1/network-tests`               List network tests
+### 1. Clone the Repository
 
-  `POST`                  `/api/v1/network-tests`               Create a network test
-
-  `GET`                   `/api/v1/network-tests/latest`        Retrieve the latest
-                                                                test
-
-  `GET`                   `/api/v1/analytics/history`           Paginated private
-                                                                real-test history
-                                                                (`limit`, `offset`,
-                                                                optional `days`)
-
-  `GET`                   `/api/v1/analytics/summary`           Per-user real-test
-                                                                summary
-
-  `GET`                   `/api/v1/analytics/trends`            Per-user real-test
-                                                                trends
-
-  `GET`                   `/api/v1/analytics/area-comparison`   Comparison grouped by
-                                                                ISP/server labels, not
-                                                                geographic areas
-
-  `POST`                  `/api/v1/diagnosis`                   Generate a rules-based
-                                                                diagnosis
-
-  `GET`                   `/api/v1/community/reports`           List approved/resolved
-                                                                community reports
-
-  `POST`                  `/api/v1/community/reports`           Submit a report for
-                                                                moderation
-
-  `POST`                  `/api/v1/reports/generate`            Save a diagnostic
-                                                                report snapshot for one
-                                                                of the user's tests
-
-  `GET`                   `/api/v1/reports`                     List the current user's
-                                                                saved snapshots
-
-  `GET`                   `/api/v1/reports/{id}`                Read a saved report
-                                                                snapshot
-
-  `POST`                  `/api/v1/support/complaint`           Create a private in-app
-                                                                case
-
-  `GET`                   `/api/v1/support/complaints`          List the user's private
-                                                                cases and statuses
-
-  `GET`                   `/api/v1/admin/stats`                 Retrieve admin
-                                                                statistics
-
-  `GET` / `PUT`           `/api/v1/admin/reports` and           Review and moderate
-                          `/api/v1/admin/reports/{id}`          community reports
-
-  `GET` / `PUT`           `/api/v1/admin/cases` and             Review cases and update
-                          `/api/v1/admin/cases/{id}`            their status
-
-  `GET`                   `/api/net/ping`                       Network ping probe
-
-  `GET`                   `/api/net/download`                   Network download probe
-
-  `POST`                  `/api/net/upload`                     Network upload probe
-  -------------------------------------------------------------------------------------
-
-Interactive endpoint documentation is available at
-`http://localhost:8000/docs` when the backend is running.
-
-## Data flow and trust boundaries
-
-``` mermaid
-flowchart LR
-    B["Browser measurements<br/>self-reported"] -->|submitted metrics| API["FastAPI API"]
-    API --> STORE[("Database")]
-    STORE --> PERSONAL["Private user history"]
-    STORE --> DIAG["Rules-based diagnosis"]
-    STORE --> SNAP["Saved report snapshots"]
-    SUB["Community report submission"] --> MOD["Admin moderation"]
-    MOD -->|approved / resolved| PUBLIC["Public community feed"]
-    PUBLIC --> MAP["Map & coarse-location clusters"]
-    DEMO["Seeded demo records"] -.->|labelled separately| STORE
-    DEMO -.->|excluded from measured analytics| PERSONAL
+```bash
+git clone <YOUR_REPOSITORY_URL>
+cd JIOPULSE_UNIFIED
 ```
 
-Important interpretation: - Browser-submitted metrics are self-reported
-and cannot be independently certified by this API. - Browsers cannot
-measure true packet loss through this implementation. - Community
-submissions are not public until approved/resolved. - Public map
-summaries describe the visible, capped feed---not an unrestricted
-all-time population. - Demo records are not evidence of real network
-measurements.
+Replace the repository URL with your actual GitHub repository URL.
 
-## Configuration and deployment
+### 2. Configure and Start the Backend
 
-### Local and remote access
-
-For same-origin production hosting, use a reverse proxy that forwards
-both `/api/v1/` and `/api/net/` to FastAPI while serving the SPA for
-application routes. The example Nginx configuration is at
-`deploy/nginx.conf.example`.
-
-For a separately hosted API: 1. Set `VITE_API_URL` to the complete
-public HTTPS `/api/v1` base **before building** the frontend. 2. Set
-`BACKEND_CORS_ORIGINS` to the exact frontend origin. 3. Separately proxy
-`/api/net` on the frontend origin. 4. Use HTTPS for remote credentials
-and browser geolocation.
-
-Same-origin `/api` requests do not require CORS. Wildcard CORS origins
-are rejected.
-
-### Production configuration essentials
-
--   Set `APP_ENV=production`.
--   Generate a unique random `SECRET_KEY` of at least 32 characters.
--   Use PostgreSQL with a restricted database user for a production
-    deployment.
--   Keep `.env`, database files, TLS private keys, and other secrets out
-    of version control and release archives.
--   Keep the API port private behind the HTTPS reverse proxy.
--   Configure monitoring, backups, proxy rate/bandwidth limits, and a
-    tested schema migration process.
--   Do not expose the Vite development or preview server as the public
-    frontend.
-
-Example environment values are documented in `backend/env.example`.
-Never place secrets in `VITE_*` variables; Vite embeds build-time values
-in public frontend assets.
-
-### Deployment readiness: not production-approved
-
-```{=html}
-<details>
-```
-```{=html}
-<summary>
-```
-`<strong>`{=html}Current release status and required acceptance
-work`</strong>`{=html}
-```{=html}
-</summary>
-```
-The repository's Step 6 release acceptance record is **OPEN / HOLD**.
-The repository does not establish a successful live staging acceptance
-or production promotion.
-
-Before release, an authorized release owner must record evidence for: -
-Deployed HTTPS staging. - Manual keyboard and screen-reader review. -
-Real Wi-Fi and mobile-browser probes. - Shared-traffic, byte-limit, and
-failure drills. - SMTP/alert behaviour. - PostgreSQL migration and
-isolated backup restore.
-
-Review these documents together: - `docs/STEP6_RELEASE_ACCEPTANCE.md` -
-`docs/DEPLOYMENT_BLOCKERS.md` - `docs/STEP4_ACCEPTANCE.md` -
-`docs/STAGE5_OPERATIONS.md`
-
-The example Nginx configuration is a deployment example, not a deployed
-service. No Docker runtime/build or live deployment is provided or
-claimed.
-
-```{=html}
-</details>
-```
-### Important database and release cautions
-
--   The local `backend/jiopulse.db` already contains known demo
-    accounts. Never deploy, publish, or distribute it.
--   Do not run `backend/scripts/seed_demo.py` against a public or
-    production database.
--   `backend/scripts/check_release.py --database /absolute/path/to/candidate.db`
-    can detect known demo identities without changing the database; a
-    pass is not a security certification.
--   Development startup uses SQLAlchemy `create_all`, which does not
-    alter existing tables. Production startup does not create tables.
--   There is no general migration framework or tested upgrade/rollback
-    process yet.
--   For an existing PostgreSQL database, review and back up the
-    database, then apply `backend/migrations/phase2_report_links.sql`
-    once before deploying the report-link changes. It covers only the
-    two new report-link columns; it is not a general migration or
-    rollback framework.
--   Existing SQLite databases also require a reviewed schema upgrade or
-    a fresh disposable database. `create_all` does not alter existing
-    tables.
--   The readiness check validates database connectivity, not full schema
-    compatibility.
-
-### Example host preparation
-
-The included Nginx file is a single-origin HTTPS example, not a turnkey
-production deployment. Before using it: 1. Provision a Linux host with
-Python 3.10+, Node.js 20+ (Node.js 22 recommended), Nginx, persistent
-storage, DNS, and ports 80/443. 2. Obtain and configure a valid TLS
-certificate before enabling the HTTPS server block. Protect the private
-key and arrange certificate renewal. 3. Build the frontend with
-`npm ci && npm run build`; deploy `frontend/dist` to the configured
-Nginx root. Leave `VITE_API_URL` unset for the same-origin setup. 4.
-Create a dedicated Python virtual environment and install backend
-dependencies. Configure production environment values and provision the
-database schema before starting FastAPI. 5. Run FastAPI on a private
-interface such as `127.0.0.1:8000`, supervise it with a service manager,
-and collect logs. 6. Update the Nginx hostname, certificate paths, and
-frontend root. Validate with `nginx -t` before reloading. 7. Verify
-HTTPS, API routing, SPA refreshes, registration, a real browser test,
-explicit save, history, diagnosis, and PDF export on staging.
-
-The example Nginx download-throughput cap deliberately limits measured
-speeds. Per-IP limits can also affect users sharing an address, such as
-carrier NAT. Tune capacity controls before relying on speed results;
-proxy limits are not a substitute for monitoring or network-level
-capacity planning.
-
-## Testing
-
-Run the backend unit tests:
-
-``` bash
+```bash
 cd backend
+
+pip install -r requirements.txt
+```
+
+Optionally generate local demo accounts and sample data:
+
+```bash
+python scripts/seed_demo.py
+```
+
+> Never execute the demo seeder against a public or production database.
+
+Start the FastAPI server:
+
+```bash
+python -m uvicorn app.main:app --host 0.0.0.0 --port 8000
+```
+
+Backend endpoints:
+
+| Resource | URL |
+|---|---|
+| API Base | `http://localhost:8000` |
+| Interactive API Docs | `http://localhost:8000/docs` |
+
+### 3. Configure and Start the Frontend
+
+Open a second terminal:
+
+```bash
+cd frontend
+
+npm ci
+
+npm run dev -- --host 0.0.0.0
+```
+
+Open the application:
+
+```text
+http://localhost:5173
+```
+
+Vite proxies same-origin `/api` requests to the backend at `127.0.0.1:8000` during development.
+
+**Access from another device on the same network**
+
+```text
+http://<SERVER-LAN-IP>:5173
+```
+
+Both frontend and backend processes must run on the server machine.
+
+If the backend runs on another machine, configure the proxy target before starting Vite:
+
+```bash
+API_PROXY_TARGET=http://<BACKEND-ADDRESS>:8000
+```
+
+Do not configure `VITE_API_URL` to `localhost` for remote visitors.
+
+### 4. Build for Production
+
+```bash
+cd frontend
+
+npm run build
+
+npm run preview
+```
+
+Production frontend assets are generated in:
+
+```text
+frontend/dist/
+```
+
+> Vite preview is intended for local build evaluation, not as a production web server.
+
+---
+
+## 🔌 API Overview
+
+JioPulse exposes two main API namespaces.
+
+| API | Base Path | Purpose |
+|---|---|---|
+| Application API | `/api/v1` | Authentication, analytics, diagnosis and management |
+| Network Probe API | `/api/net` | Browser-based network measurements |
+
+### Authentication
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/v1/auth/register` | Register an account |
+| POST | `/api/v1/auth/login` | Authenticate and receive JWT |
+| GET | `/api/v1/auth/me` | Retrieve current user profile |
+
+### Network Testing & Analytics
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/v1/network-tests` | Retrieve network-test records |
+| POST | `/api/v1/network-tests` | Save a network test |
+| GET | `/api/v1/network-tests/latest` | Retrieve latest test |
+| GET | `/api/v1/analytics/history` | Paginated private history |
+| GET | `/api/v1/analytics/summary` | Per-user performance summary |
+| GET | `/api/v1/analytics/trends` | Historical performance trends |
+| GET | `/api/v1/analytics/area-comparison` | ISP/server-label comparison |
+
+### Diagnosis & Reporting
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/v1/diagnosis` | Generate a rules-based diagnosis |
+| POST | `/api/v1/reports/generate` | Generate and save a report snapshot |
+| GET | `/api/v1/reports` | List saved report snapshots |
+| GET | `/api/v1/reports/{id}` | Retrieve a saved report |
+
+### Community & Support
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/v1/community/reports` | Retrieve approved/resolved reports |
+| POST | `/api/v1/community/reports` | Submit a community report |
+| POST | `/api/v1/support/complaint` | Create a private in-app case |
+| GET | `/api/v1/support/complaints` | Retrieve personal cases |
+
+### Administration
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/v1/admin/stats` | Retrieve administrative statistics |
+| GET / PUT | `/api/v1/admin/reports` | Review and moderate reports |
+| GET / PUT | `/api/v1/admin/reports/{id}` | Update individual report |
+| GET / PUT | `/api/v1/admin/cases` | Review and manage cases |
+| GET / PUT | `/api/v1/admin/cases/{id}` | Update individual case |
+
+### Network Probe Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/net/ping` | Ping measurement probe |
+| GET | `/api/net/download` | Download throughput probe |
+| POST | `/api/net/upload` | Upload throughput probe |
+
+Interactive API documentation:
+
+```text
+http://localhost:8000/docs
+```
+
+---
+
+## 🔄 Data Flow & Trust Boundaries
+
+JioPulse separates personal measurements, diagnostic processing, community moderation, and demo data.
+
+```mermaid
+flowchart TD
+    A["Browser-Based Measurements"] --> B["FastAPI Backend"]
+    B --> C[("Database")]
+
+    C --> D["Private User History"]
+    C --> E["Rule-Based Diagnosis"]
+    C --> F["Saved Report Snapshots"]
+
+    G["Community Report Submission"] --> H["Admin Moderation"]
+
+    H -->|Approved / Resolved| I["Public Community Feed"]
+    I --> J["Map Visualisation"]
+
+    K["Seeded Demo Records"] -.->|Labelled Separately| C
+    K -.->|Excluded from Real Analytics| D
+```
+
+### Data integrity principles
+
+- Browser-submitted metrics are self-reported and cannot be independently certified by the API.
+- This implementation cannot measure true packet loss through browser probes.
+- Community submissions remain private until approved/resolved.
+- Public map summaries represent the visible, capped community feed.
+- Demo records are explicitly separated from genuine measurements.
+- Personal histories, saved snapshots, and in-app cases are account-scoped.
+
+---
+
+## 🚢 Configuration & Deployment
+
+### Local and Remote Hosting
+
+For a same-origin production deployment, use an HTTPS reverse proxy that:
+
+1. Serves the React production build.
+2. Forwards `/api/v1/` requests to FastAPI.
+3. Forwards `/api/net/` requests to FastAPI.
+4. Supports SPA route fallback.
+
+An example Nginx configuration is provided:
+
+```text
+deploy/nginx.conf.example
+```
+
+For a separately hosted backend:
+
+- Configure `VITE_API_URL` to the public HTTPS `/api/v1` base before building.
+- Set `BACKEND_CORS_ORIGINS` to the exact frontend origin.
+- Separately proxy `/api/net` through the frontend origin.
+- Use HTTPS for remote credentials and browser geolocation.
+
+Same-origin API requests do not require CORS. Wildcard CORS origins are rejected.
+
+### Production Configuration
+
+Before deployment:
+
+- Set `APP_ENV=production`.
+- Generate a unique random `SECRET_KEY` of at least 32 characters.
+- Use PostgreSQL with a restricted database account.
+- Keep `.env`, database files, TLS private keys, and secrets outside version control.
+- Keep the API port private behind an HTTPS reverse proxy.
+- Configure monitoring, backups, and operational logging.
+- Establish a tested database migration and rollback process.
+- Do not expose Vite development or preview servers publicly.
+
+Configuration examples:
+
+```text
+backend/env.example
+```
+
+**Security warning:** Never put secrets in `VITE_*` variables. Vite embeds build-time variables in public frontend assets.
+
+### ⚠️ Release Readiness
+
+**Current repository status: OPEN / HOLD**
+
+JioPulse is not yet documented as production-approved.
+
+The Step 6 release acceptance record remains open. Before production promotion, an authorized release owner must document evidence for:
+
+- Deployed HTTPS staging environment.
+- Manual keyboard and screen-reader review.
+- Real Wi-Fi and mobile-browser measurement tests.
+- Shared-traffic, byte-limit, and failure drills.
+- SMTP and alert behaviour.
+- PostgreSQL migration verification.
+- Isolated backup and restore testing.
+
+Review the following release documents:
+
+```text
+docs/STEP6_RELEASE_ACCEPTANCE.md
+docs/DEPLOYMENT_BLOCKERS.md
+docs/STEP4_ACCEPTANCE.md
+docs/STAGE5_OPERATIONS.md
+```
+
+The supplied Nginx configuration is an example, not a deployed service. No live deployment or Docker runtime/build is claimed.
+
+### Database & Release Cautions
+
+- The local `backend/jiopulse.db` contains known demo accounts. Never distribute or deploy it.
+- Never run `backend/scripts/seed_demo.py` against a production database.
+- `backend/scripts/check_release.py --database /absolute/path/to/candidate.db` checks for known demo identities without modifying the database. A passing check is not a security certification.
+- Development startup uses SQLAlchemy `create_all`, which does not modify existing tables.
+- Production startup does not automatically create tables.
+- No general-purpose migration framework or tested upgrade/rollback process is currently established.
+- Existing PostgreSQL databases require a reviewed backup and application of `backend/migrations/phase2_report_links.sql` once before deploying report-link changes. This migration covers only two report-link columns.
+- Existing SQLite databases also require a reviewed schema upgrade or a fresh disposable database.
+- Readiness checks validate database connectivity, not complete schema compatibility.
+
+### Example Host Preparation
+
+The included Nginx configuration is a deployment example, not a turnkey production deployment.
+
+1. Provision a Linux host with Python, Node.js, Nginx, persistent storage, DNS, and ports 80/443.
+2. Configure a valid TLS certificate and renewal process.
+3. Build the frontend using `npm ci && npm run build`.
+4. Deploy `frontend/dist` to the configured Nginx root.
+5. Configure backend environment values and provision the database schema.
+6. Run FastAPI on a private interface such as `127.0.0.1:8000`.
+7. Configure Nginx hostname, certificate paths, and frontend root.
+8. Validate using `nginx -t` before reloading.
+9. Verify HTTPS, API routing, SPA refreshes, registration, real browser tests, history, diagnosis, and PDF export on staging.
+
+**Measurement caveat:** The example Nginx download-throughput cap deliberately limits measured speeds. Per-IP limits may also affect users sharing an address, including carrier NAT. Tune capacity controls before relying on speed results.
+
+---
+
+## 🧪 Testing & Validation
+
+JioPulse includes backend unit tests and frontend API/library regression checks.
+
+### Backend Tests
+
+```bash
+cd backend
+
 python -m unittest discover -s tests -v
 ```
 
-Run frontend API/library tests, lint, and production build:
+### Frontend Tests
 
-``` bash
+```bash
 cd frontend
+
 node --test src/api/*.test.js src/lib/*.test.js
+```
+
+### Code Quality
+
+```bash
 npx eslint src --quiet
+```
+
+### Production Build Validation
+
+```bash
 npm run build
 ```
 
-These are backend unit and frontend Node-level regression checks. They
-are **not** a deployed HTTPS browser end-to-end acceptance suite.
-Complete the staging and browser checks listed in the release acceptance
-documents before launch.
+These checks validate backend unit functionality, frontend API/library behaviour, linting, and production build generation.
 
-## Known limitations and honest measurement notes
+They do not constitute a deployed HTTPS browser end-to-end acceptance suite. Complete the documented staging and browser checks before launch.
 
-  -----------------------------------------------------------------------
-  Area                                Current boundary
-  ----------------------------------- -----------------------------------
-  Speed-test meaning                  Browser-to-configured-API-server
-                                      path, not a certified ISP
-                                      line-speed test
+---
 
-  Packet loss                         True packet loss cannot be measured
-                                      by browsers in this implementation
+## 📌 Known Limitations
 
-  Measurement provenance              Browser-submitted metrics are
-                                      self-reported; server assigns test
-                                      provenance and demo rows only
-                                      originate from seeding
+Transparency is a core engineering principle of JioPulse. The following boundaries are important when interpreting application results.
 
-  Diagnosis                           Rules-based; not an AI or
-                                      operator-side assessment
+| Area | Current Limitation |
+|---|---|
+| Speed Measurement | Measures browser-to-configured-server performance, not certified ISP line speed |
+| Packet Loss | True packet loss cannot be measured by this browser implementation |
+| Measurement Provenance | Browser metrics are self-reported |
+| Diagnosis | Rule-based, not AI-powered or operator-side |
+| Community Reports | Only approved/resolved reports are publicly visible |
+| Location Privacy | Coarse coordinates do not guarantee anonymity |
+| Community Analytics | Reflect the visible, capped feed |
+| Support System | Internal application cases, not official Jio tickets |
+| Password Reset | Email delivery is not configured; endpoints return unavailable errors |
+| Database | SQLite is for local development; PostgreSQL requires reviewed schema provisioning |
+| Release Approval | Step 6 remains OPEN / HOLD |
 
-  Community visibility                Only approved/resolved reports
-                                      appear publicly
+---
 
-  Location privacy                    Coarse coordinates and cluster
-                                      suppression do not guarantee
-                                      anonymity
+## 🎯 Engineering Principles
 
-  Community analytics                 Counts/filters represent the
-                                      visible, capped feed
+JioPulse is built around five core principles.
 
-  Support cases                       Private cases in this app; not
-                                      submitted to Jio or assigned an
-                                      operator reference
+**01 — Transparency over inflated claims**
 
-  Password reset                      Email delivery is not configured;
-                                      endpoints return an unavailable
-                                      error rather than claiming an email
-                                      was sent
+Measurements and diagnostic outputs should communicate what they actually establish.
 
-  Production database                 SQLite is for local development;
-                                      PostgreSQL deployment requires
-                                      reviewed schema provisioning
+**02 — Separation of real and demo data**
 
-  Release status                      Step 6 acceptance remains
-                                      open/HOLD; no production approval
-                                      is claimed
-  -----------------------------------------------------------------------
+Demo records are labelled and excluded from genuine measurement analytics.
 
-## Project principles
+**03 — Moderation before publication**
 
--   **Transparency over inflated claims:** explain what each measurement
-    can and cannot establish.
--   **Separation of demo and real data:** demo records are labelled and
-    excluded from measured analytics.
--   **Moderation before publication:** community reports enter a review
-    queue before public visibility.
--   **Private account data:** personal history, saved report snapshots,
-    and in-app cases are account-scoped.
--   **Release evidence matters:** local tests and sample configuration
-    do not equal production readiness.
+Community-submitted reports must pass through administrative review before becoming publicly visible.
 
-------------------------------------------------------------------------
+**04 — Account-scoped information**
 
-::: {align="center"}
-**JioPulse --- Understand the network experience, one measurement at a
-time.**
+Personal histories, diagnostic snapshots, and support cases are associated with their respective user accounts.
 
-`<sub>`{=html}Built with React, FastAPI, and a focus on transparent
-network-experience insights.`</sub>`{=html}
-:::
+**05 — Evidence-driven deployment**
+
+Passing local tests does not automatically establish production readiness. Deployment requires documented staging, security, database, and operational validation.
+
+---
+
+## 🔮 Project Vision
+
+JioPulse brings together network measurement, personal performance intelligence, diagnostic interpretation, and community connectivity reporting in a single application.
+
+Its broader engineering direction is to make network experiences easier to observe, compare, understand, and investigate.
+
+**The goal is not just to measure connectivity. It is to make connectivity more understandable.**
+
+---
+
+<div align="center">
+
+# ⚡ JioPulse
+
+### Understand Your Network. Beyond the Speed Test.
+
+**Measure. Diagnose. Understand. Improve.**
+
+Built with ❤️ using React, FastAPI, and Python.
+
+<sub>Network Experience Intelligence Platform · Full-Stack Engineering Project</sub>
+
+</div>
