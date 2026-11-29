@@ -81,7 +81,7 @@ def readiness_check():
 
 
 # Include routers
-from app.api import (
+from app.api import (  # noqa: E402
     auth,
     users,
     network_tests,

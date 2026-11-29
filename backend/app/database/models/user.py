@@ -6,6 +6,14 @@ from sqlalchemy import String, Boolean, DateTime, ForeignKey
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.database.connection import Base
 
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from app.database.models.complaint import Complaint
+    from app.database.models.community import CommunityReport
+    from app.database.models.diagnosis import Diagnosis
+    from app.database.models.network_test import NetworkTest
+    from app.database.models.report import DiagnosticReport
 
 class User(Base):
     __tablename__ = "users"

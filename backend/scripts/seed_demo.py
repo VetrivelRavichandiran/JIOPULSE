@@ -1,5 +1,6 @@
 """Seed demo data into the JIOPULSE database."""
-import sys, uuid
+import sys
+import uuid
 from datetime import datetime, timedelta
 import random
 import os

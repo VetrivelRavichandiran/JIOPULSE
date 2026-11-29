@@ -5,6 +5,11 @@ from sqlalchemy import String, Double, DateTime, ForeignKey, JSON, Enum as SQLEn
 
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 import enum
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from app.database.models.user import User
+
 from app.database.connection import Base
 
 

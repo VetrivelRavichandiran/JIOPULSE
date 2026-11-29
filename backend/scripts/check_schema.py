@@ -25,7 +25,7 @@ def check(conn):
     from sqlalchemy import Enum, UniqueConstraint
     from sqlalchemy.dialects import postgresql
     from app.database.connection import Base
-    import app.database.models  # noqa: F401; register models
+    import app.database.models  # noqa: F401# noqa: F401; register models
 
     problems = []
     with conn.cursor() as cur:
