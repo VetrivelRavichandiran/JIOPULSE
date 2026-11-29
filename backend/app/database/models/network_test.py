@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING
 
 import uuid
 from datetime import datetime
-from sqlalchemy import String, Double, DateTime, ForeignKey, JSON, Enum as SQLEnum
+from sqlalchemy import String, Double, DateTime, ForeignKey, JSON, Enum as SQLEnum, Index
 
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 import enum
@@ -23,6 +23,10 @@ class TestSource(str, enum.Enum):
 
 class NetworkTest(Base):
     __tablename__ = "network_tests"
+    __table_args__ = (
+        Index("ix_network_tests_timestamp", "timestamp"),
+        Index("ix_network_tests_source", "source"),
+    )
 
     id: Mapped[str] = mapped_column(
         String(36), primary_key=True, default=lambda: str(uuid.uuid4())
@@ -30,7 +34,7 @@ class NetworkTest(Base):
     user_id: Mapped[str | None] = mapped_column(
         String(36), ForeignKey("users.id", ondelete="SET NULL"), nullable=True
     )
-    timestamp: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow, nullable=False, index=True)
+    timestamp: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow, nullable=False)
 
     # Core metrics
     download_mbps: Mapped[float] = mapped_column(Double, nullable=False)
@@ -51,7 +55,7 @@ class NetworkTest(Base):
 
     # Data integrity
     source: Mapped[str] = mapped_column(
-        SQLEnum(TestSource), default=TestSource.REAL, nullable=False, index=True
+        SQLEnum(TestSource), default=TestSource.REAL, nullable=False
     )
 
     # Raw samples for detailed analysis
