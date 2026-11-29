@@ -1,4 +1,4 @@
-"""User and preferences models."""
+﻿"""User and preferences models."""
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -34,10 +34,8 @@ class User(Base):
     is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow, nullable=False)
     last_login: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
-    # Durable, per-account bearer revocation across all API instances.
     session_version: Mapped[int] = mapped_column(default=0, nullable=False)
 
-    # Relationships
     preferences: Mapped["UserPreference | None"] = relationship(
         "UserPreference", back_populates="user", uselist=False, cascade="all, delete-orphan"
     )
