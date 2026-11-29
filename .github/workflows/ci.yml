@@ -122,7 +122,7 @@ jobs:
         run: |
           PYTHONPATH=../backend DATABASE_URL=sqlite:////tmp/jiopulse-browser-${{ github.run_id }}.db python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 > /tmp/jiopulse-api.log 2>&1 &
           for i in $(seq 1 60); do
-            if curl -fsS <http://127.0.0.1:8000/ready> > /dev/null; then exit 0; fi
+            if curl -fsS http://127.0.0.1:8000/ready > /dev/null; then exit 0; fi
             sleep 1
           done
           cat /tmp/jiopulse-api.log
